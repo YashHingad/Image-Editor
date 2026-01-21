@@ -1,7 +1,7 @@
-const filtersContainer = document.querySelector(".filters")
-const imageinput = document.querySelector("#image-input")
-const imgcanvas = document.querySelector("#image-canvas")
-const canvasCntx = imgcanvas.getContext("2d")
+const filtersContainer = document.querySelector(".filters");
+const imageinput = document.querySelector("#image-input");
+const imgcanvas = document.querySelector("#image-canvas");
+const canvasCntx = imgcanvas.getContext("2d");
 
 const filters = {
   brightness: {
@@ -82,7 +82,30 @@ function createFilterElement(name, unit = "%", value, min, max) {
   div.appendChild(p);
   div.appendChild(input);
 
-  return div
+  return div;
 }
 
+Object.keys(filters).forEach((key) => {
+  const filterElement = createFilterElement(
+    key,
+    filters[key].unit,
+    filters[key].value,
+    filters[key].min,
+    filters[key].max,
+  );
+  filtersContainer.appendChild(filterElement);
+});
+imageinput.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  const placeholder = document.querySelector(".placeholder");
+  placeholder.style.display = "none";
 
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+
+  img.onload = () => {
+    imgcanvas.width = img.width;
+    imgcanvas.height = img.height;
+    canvasCntx.drawImage(img, 0, 0);
+  };
+});
